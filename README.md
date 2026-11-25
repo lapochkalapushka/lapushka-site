@@ -8,13 +8,12 @@
 ```text
 public/
   index.html          Главная страница
-  harms/index.html    Страница Даниила Хармса: /harms/
+  _redirects          Перенаправление с адреса из QR-кода
   404.html            Страница для неизвестных адресов
   assets/style.css    Общие стили
 ```
 
 Сайт работает без JavaScript, сборки, зависимостей и внешних шрифтов.
-Тексты разделов Хармса явно обозначают будущие материалы.
 
 ## Репозиторий
 
@@ -27,9 +26,8 @@ https://github.com/lapochkalapushka/lapushka-site
 Первая публикация выполнена 4 ноября 2026 года. Проект Cloudflare: `lapushka-lapochka`.
 
 - Главная: https://lapushka-lapochka.pages.dev/
-- Страница Хармса: https://lapushka-lapochka.pages.dev/harms/
 
-Основной адрес проекта: `lapushka-lapochka.pages.dev`. QR-код книги ведёт на `https://lapushka-lapochka.pages.dev/harms/`.
+Основной адрес проекта: `lapushka-lapochka.pages.dev`. Ссылка из QR-кода книги (`/harms/`) перенаправляет на главную.
 
 Проект подключён к `lapochkalapushka/lapushka-site`. Изменения в `main` автоматически публикуются. Предварительные публикации других веток и комментарии в pull request включены.
 
@@ -54,7 +52,7 @@ https://github.com/lapochkalapushka/lapushka-site
 python -m http.server 8000 --bind 127.0.0.1 --directory public
 ```
 
-Открыть http://127.0.0.1:8000/ и http://127.0.0.1:8000/harms/.
+Открыть http://127.0.0.1:8000/. Перенаправление из `_redirects` применяется на Cloudflare Pages.
 Остановить сервер сочетанием Ctrl+C. Локальный сервер Python показывает собственную страницу 404; Cloudflare Pages использует `public/404.html`.
 
 Для новой книги создать `public/<название>/index.html` и добавить ссылку на главной странице.
